@@ -206,7 +206,7 @@ body.home .archlink{color:var(--mid)}
 </head>
 <body>
 <header>
-  <a class="me" href="#home" title="Linhao Feng — home" aria-label="Linhao Feng, home">LF</a>
+  <a class="me" href="#" title="Linhao Feng — home" aria-label="Linhao Feng, home">LF</a>
   <nav aria-label="Sections">
     <div class="dd"><a href="#studies" class="archlink" aria-haspopup="true">Architecture</a><div class="menu" role="menu"><a role="menuitem" href="#practice" data-v="practice">Practice<small>Work with CA Architects</small></a><a role="menuitem" href="#studies" data-v="studies">Studies<small>Academic work, 2019–2022</small></a></div></div>
     <a href="#" title="In preparation">AI Automation <span class="s">soon</span></a>
@@ -268,7 +268,7 @@ body.home .archlink{color:var(--mid)}
 
 <script>
 (function(){
-const route=()=>location.hash==="#practice"?"practice":location.hash==="#studies"?"studies":"home";
+const route=()=>location.hash==="#practice"?"practice":"studies";
 const MODE0=route();
 addEventListener("hashchange",()=>{if(route()!==MODE0){scrollTo(0,0);location.reload()}});
 if(MODE0!=="home")return;
@@ -329,7 +329,7 @@ const P={
 };
 // chapters: name, scale, line, length, items [id, project, label, x, y, dz, w]
 try{history.scrollRestoration="manual"}catch(e){}
-const MODE=location.hash==="#practice"?"practice":location.hash==="#studies"?"studies":"home";if(MODE==="home")break main;document.body.classList.toggle("pmode",MODE==="practice");
+const MODE=location.hash==="#practice"?"practice":"studies";if(MODE==="home")break main;document.body.classList.toggle("pmode",MODE==="practice");
 const ALL=[
  {n:"Entrance",s:"1:∞",len:2600,hero:1,items:[["circ_red","circ","Model view",400,10,650,980]]},
  {n:"Practice",part:1,s:"Practice",l:"Work with CA Architects, San Francisco, 2021–2023.",len:2400,items:[]},
@@ -454,7 +454,7 @@ function frame(){
   }
   requestAnimationFrame(frame);
 }
-document.querySelector(".archlink").setAttribute("aria-current","page");document.querySelectorAll(".sw a").forEach(a=>{a.classList.toggle("on",a.dataset.v===MODE);if(a.dataset.v===MODE)a.setAttribute("aria-current","page")});
+document.querySelector(".me").onclick=e=>{e.preventDefault();scrollTo({top:0,behavior:RM?"auto":"smooth"})};document.querySelector(".archlink").setAttribute("aria-current","page");document.querySelectorAll(".sw a").forEach(a=>{a.classList.toggle("on",a.dataset.v===MODE);if(a.dataset.v===MODE)a.setAttribute("aria-current","page")});
 
 $("#outLead").textContent=MODE==="practice"?"Five projects from practice. Select any frame to open its project.":"Twelve studies across eight scales. Select any frame to open its project.";
 $("#outGo").textContent=MODE==="practice"?"Continue to Studies →":"Continue to Practice →";$("#outGo").href=MODE==="practice"?"#studies":"#practice";
